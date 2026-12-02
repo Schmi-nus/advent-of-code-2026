@@ -2,9 +2,11 @@ from pathlib import Path
 from collections import Counter
 import math
 
+from assets.read_from_file import getInputListByLines
+
 def main():
     input_path = Path(__file__).parent / "input.txt"
-    input_list = getInputList(input_path)
+    input_list = getInputListByLines(input_path)
     
     most_common_three_ids = getThreeMostCommonIDs(input_list)
     least_common_three_ids = getThreeLeastCommonIDs(input_list)
@@ -15,14 +17,6 @@ def main():
     print(f"Most common three ids: {math.prod(most_common_three_ids)}")
     print(f"Least common three ids: {math.prod(least_common_three_ids)}")
      
-    
-def getInputList(fn : Path) -> list:
-    newList = []
-    with open(fn, mode="r", encoding="utf-8") as file:
-        for line in file:
-            val = line.rstrip("\r\n")
-            newList.append(val)
-    return newList
     
 def getThreeMostCommonIDs(inputList : list) -> list:
     # idMap = {}
