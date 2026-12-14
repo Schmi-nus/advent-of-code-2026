@@ -17,6 +17,7 @@ def main():
                     rows[y].append(x)
     
     count1 = find_all_squares(trees, rows)
+    count2 = find_all_squares_rot(trees)
                     
     print(f"Es gibt {count1} unrotierte Quadrate.")
     print(f"Es gibt {count2} Quadrate, einschließlich aller rotierten Quadrate.")
@@ -24,11 +25,18 @@ def main():
 def find_all_squares_rot(trees: set) -> int:
     count = 0
     
-    for x1, y1 in trees:
-        for x2, y2 in trees:
+    for x1, y1 in trees: # A
+        for x2, y2 in trees: # B
             dx = x2 - x1
             dy = y2 - y1
             
+            c = (x1 - dy, y1 + dx)
+            d = (x2 - dy, y2 + dx)
+            
+            if dx > 0 and dy >= 0 and c in trees and d in trees:
+                count+=1
+            
+    return count
             ## berechnen dann C mit x3 = x1 - dy, y3 = y1 + dx sowie D mit x4 = x2 - dy, y4 = y2 + dx --> wir haben beim Drehen zwei Richtungen --> doppelt so viele Ergebnisse --> drehrichtung begrenzen?
     
 def find_all_squares(trees: set, rows: dict) -> int:
